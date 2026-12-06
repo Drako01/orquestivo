@@ -5,6 +5,8 @@
     "extension/package.nls.json",
     "extension/package.nls.es.json",
     "extension/dist/extension.js",
+    "extension/dist/mcp.mjs",
+    "extension/dist/mcp-tools.json",
     "extension/media/icon-128.png",
     "extension/media/activity.svg",
     "extension/media/brand-approved-full.webp",

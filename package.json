@@ -41,6 +41,14 @@
     "theme": "dark"
   },
   "main": "./dist/extension.js",
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": ["dist/mcp.mjs", "mcp"],
+      "tools": "dist/mcp-tools.json"
+    }
+  },
   "activationEvents": [
     "onView:orquestivo.overview"
   ],
@@ -237,10 +245,11 @@
     "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node22 --external:vscode --outfile=dist/extension.js",
     "build:prod": "npm run build -- --minify",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/build-tests.mjs && node --test \"test/**/*.test.cjs\"",
+    "test": "node scripts/build-tests.mjs && node scripts/build-mcp.mjs && node --test \"test/**/*.test.cjs\"",
     "verify": "npm run typecheck && npm run lint && npm run rulesets:check && npm run test && npm run build:prod",
     "package": "npm run verify && vsce package --no-dependencies --out orquestivo.vsix",
-    "vscode:prepublish": "npm run build:prod",
+    "vscode:prepublish": "npm run build:prod && npm run build:mcp",
+    "build:mcp": "node scripts/build-mcp.mjs",
     "build:analyzer": "esbuild src/core/analyzer.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/analyzer.cjs",
     "build:generator": "esbuild src/core/generator.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/generator.cjs",
     "test:integration": "node test/integration/run.mjs",
@@ -262,6 +271,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@armotusitio/mcp-kit": "0.1.1",
     "@types/node": "22.15.30",
     "@types/vscode": "1.99.1",
     "@vscode/vsce": "4.1.0",

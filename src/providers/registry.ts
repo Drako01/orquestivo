@@ -29,5 +29,7 @@ export const providerRegistry: ProviderRegistry = createProviderRegistry([
   githubActionsProvider, gitlabCiProvider, azurePipelinesProvider, jenkinsProvider,
 ]);
 export const { allProviders, filePatterns: providerFilePatterns } = providerRegistry;
+/** Discovery globs at any depth, so CI files of projects inside a monorepo are found too. */
+export const discoveryPatterns: readonly string[] = providerFilePatterns.map((p) => (p.startsWith('**/') ? p : `**/${p}`));
 export const detectProvider = providerRegistry.detectProvider;
 export const getProvider = providerRegistry.getProvider;
