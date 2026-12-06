@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { makeFinding } from '../core/findings.js';
 import { fixableIndexes } from '../providers/remediation.js';
 import type { Finding, WorkflowFileResult } from '../core/types.js';
-import { detectProvider, providerFilePatterns } from '../providers/registry.js';
+import { detectProvider, discoveryPatterns } from '../providers/registry.js';
 import { LimitExceededError, assertMaxBytes } from '../security/limits.js';
 import type { ScanFile } from '../ui/view-model.js';
 import type { Logger} from './runtime.js';
@@ -26,8 +26,7 @@ export const SCAN_EXCLUDE = '**/{node_modules,.git}/**';
 
 /** One brace glob covering every provider's discovery patterns. */
 export function discoveryGlob(): string {
-  const patterns = providerFilePatterns.map((p) => (p.startsWith('**/') ? p : `**/${p}`));
-  return `{${patterns.join(',')}}`;
+  return `{${discoveryPatterns.join(',')}}`;
 }
 
 async function readSource(uri: vscode.Uri, maxBytes: number): Promise<string> {

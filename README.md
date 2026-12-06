@@ -9,7 +9,7 @@
 
 <p align="center">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-7C8CF8">
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-14181D">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-14181D">
   <img alt="Visual Studio Code 1.99+" src="https://img.shields.io/badge/VS_Code-1.99%2B-14181D">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6">
 </p>
@@ -230,6 +230,10 @@ In VS Code, select **Extensions → ··· → Install from VSIX…** and choose
 Step-by-step guides: [docs/USAGE.md](docs/USAGE.md). Problems: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 If you install a VSIX from a CI run or a GitHub Release, verify the SHA-256 next to it with `node scripts/vsix-checksum.mjs check orquestivo.vsix`. Orquestivo is not an enterprise-certified product.
+
+## Use it from AI agents (MCP)
+
+Orquestivo ships an MCP server with one read-only tool, `orquestivo_analyze_pipelines`. It runs the same static audit as the Control Center over the project CI/CD files, or over one folder of a monorepo, and returns each finding with its severity, line and recommendation. No pipeline is run and nothing leaves your computer. In the ArmotuSitio IDE, Lola finds and uses it on her own. Other MCP clients can start it with `node <extension folder>/dist/mcp.mjs mcp`. Set `ARMOTUSITIO_PROJECT_ROOT` to the project folder; without it, the server uses its working directory.
 
 ## How to interpret findings
 
