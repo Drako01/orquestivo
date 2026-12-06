@@ -11,6 +11,8 @@ Format follows Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-06
+
 ### Added
 
 - MCP server for AI agents (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`): `orquestivo_analyze_pipelines` runs the same static CI/CD audit as the Control Center and returns each finding with its severity, line and recommendation. It is read-only, so Lola in the ArmotuSitio IDE runs it without asking. The package declares it under `armotusitio.mcp`, with its tool manifest in `dist/mcp-tools.json`.
